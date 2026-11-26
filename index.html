@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thesis Gym Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F7; --surface:#FFFFFF; --sunk:#E4EAF2;
+  --ink:#16233A; --muted:#5B6B84; --line:#C9D4E2;
+  --win:#1E8E6A; --win-soft:#D9F2E8;
+  --hot:#C8482F; --hot-soft:#FBE3DC;
+  --acc:#2F7FD4; --acc-soft:#DCEAFA;
+  --shadow:#16233A;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101826; --surface:#1A2435; --sunk:#141D2C;
+    --ink:#EDF2F9; --muted:#9FB0C7; --line:#32405A;
+    --win:#4ED3A5; --win-soft:#123528;
+    --hot:#FF8E72; --hot-soft:#3D2019;
+    --acc-soft:#1E2E45; --shadow:#000000;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101826; --surface:#1A2435; --sunk:#141D2C;
+  --ink:#EDF2F9; --muted:#9FB0C7; --line:#32405A;
+  --win:#4ED3A5; --win-soft:#123528; --hot:#FF8E72; --hot-soft:#3D2019;
+  --acc-soft:#1E2E45; --shadow:#000000; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+*{box-sizing:border-box;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.5;
+}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;line-height:1.12;margin:0;font-weight:800;}
+p{margin:0 0 10px;}
+button,input,select,textarea{font:inherit;color:inherit;}
+button{cursor:pointer;}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px 72px;}
+
+/* header */
+.masthead{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:baseline;justify-content:space-between;margin-bottom:14px;}
+.masthead h1{font-size:1.55rem;}
+.masthead .sub{color:var(--muted);font-size:.95rem;margin:0;}
+.scores{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:3px 13px;font-weight:700;font-size:.92rem;white-space:nowrap;}
+.chip b{color:var(--acc);}
+.rankbar{height:12px;background:var(--sunk);border:2px solid var(--line);border-radius:999px;overflow:hidden;margin:0 0 6px;}
+.rankbar>i{display:block;height:100%;background:var(--acc);transition:width .5s ease;}
+.ranktext{color:var(--muted);font-size:.9rem;margin:0 0 18px;}
+
+/* badge case */
+.case{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:22px;}
+.case h2{font-size:.98rem;font-weight:700;color:var(--muted);margin-bottom:10px;}
+.badges{display:flex;gap:10px;flex-wrap:wrap;}
+.badge{width:58px;text-align:center;}
+.badge svg{width:42px;height:42px;display:block;margin:0 auto 2px;}
+.badge span{font-size:.72rem;color:var(--muted);display:block;line-height:1.2;}
+.badge.earned span{color:var(--ink);font-weight:700;}
+
+/* hero */
+.hero{background:var(--surface);border:3px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--shadow);padding:0 0 20px;margin-bottom:26px;overflow:hidden;}
+.hero .gymline{background:var(--acc);color:#fff;padding:8px 20px;font-weight:700;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.hero .gymline span:last-child{opacity:.9;}
+.arena{position:relative;height:168px;background:linear-gradient(180deg,var(--acc-soft),var(--surface));border-bottom:2px solid var(--line);overflow:hidden;}
+.ground{position:absolute;left:0;right:0;bottom:26px;height:3px;background:var(--line);}
+.hero .you{position:absolute;left:18px;bottom:22px;width:58px;}
+.mon{position:absolute;bottom:16px;transition:left .9s cubic-bezier(.2,.7,.3,1),width .9s ease;}
+.mon svg,.you svg{display:block;width:100%;height:auto;}
+.mon.breathe svg{animation:bob 3s ease-in-out infinite;}
+.mon.rage svg{animation:shake .4s linear infinite;}
+.mon.knock{animation:knock .7s ease;}
+@keyframes bob{50%{transform:translateY(-7px);}}
+@keyframes shake{25%{transform:translateX(-3px) rotate(-1deg);}75%{transform:translateX(3px) rotate(1deg);}}
+@keyframes knock{35%{transform:translateX(26px) scale(.92);}}
+.hero .body{padding:18px 20px 0;}
+.kicker{color:var(--muted);font-size:.95rem;margin:0 0 4px;}
+.quest{font-size:1.85rem;margin:0 0 8px;}
+.questmeta{color:var(--muted);margin:0 0 16px;font-size:.95rem;}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.btn{border:2px solid var(--ink);background:var(--surface);border-radius:13px;padding:10px 16px;font-weight:700;min-height:46px;}
+.btn.go{background:var(--win);color:#06281D;border-color:var(--ink);}
+.btn.soft{background:var(--sunk);}
+.btn.sm{min-height:36px;padding:5px 12px;font-size:.88rem;border-width:2px;border-radius:10px;}
+.btn:active{transform:translateY(1px);}
+.btn[aria-pressed="true"]{background:var(--hot-soft);border-color:var(--hot);color:var(--hot);}
+.clock{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.5rem;min-width:4.4ch;}
+.phase{color:var(--muted);font-size:.9rem;}
+.shrink{margin-top:14px;background:var(--sunk);border-radius:14px;padding:12px 14px;}
+.shrink p{margin:0 0 8px;font-weight:700;}
+.saybox{margin:14px 20px 0;padding:10px 14px;border-left:4px solid var(--acc);background:var(--acc-soft);border-radius:0 12px 12px 0;}
+.saybox p{margin:0;}
+
+/* gyms */
+.gym{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:16px;}
+.gym.cleared{border-color:var(--win);}
+.gym.locked{opacity:.72;}
+.gym>summary{list-style:none;cursor:pointer;display:block;}
+.gym>summary::-webkit-details-marker{display:none;}
+.ghead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;}
+.gtitle{display:flex;gap:10px;align-items:center;min-width:0;}
+.gtitle svg{width:34px;height:34px;flex:none;}
+.gtitle h3{font-size:1.18rem;}
+.gtitle small{display:block;color:var(--muted);font-weight:400;font-family:"Atkinson Hyperlegible",sans-serif;font-size:.85rem;}
+.when{font-weight:700;border-radius:999px;padding:3px 12px;background:var(--sunk);white-space:nowrap;font-size:.9rem;}
+.when.now{background:var(--acc-soft);color:var(--acc);}
+.when.late{background:var(--hot-soft);color:var(--hot);}
+.when.done{background:var(--win-soft);color:var(--win);}
+.track{position:relative;height:46px;margin:12px 0 4px;background:var(--sunk);border-radius:12px;overflow:hidden;}
+.track .rail{position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--line);}
+.track .me{position:absolute;left:8px;bottom:4px;width:16px;height:22px;}
+.track .mini{position:absolute;bottom:4px;width:30px;transition:left .8s ease;}
+.goal{margin:8px 0 10px;color:var(--muted);}
+.qlist{list-style:none;margin:0;padding:0;}
+.q{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;}
+.q+.q{border-top:1px dashed var(--line);}
+.q input[type=checkbox]{width:26px;height:26px;margin-top:1px;accent-color:var(--win);flex:none;}
+.q label{flex:1;cursor:pointer;}
+.q.ticked label{text-decoration:line-through;color:var(--muted);}
+.day{display:inline-block;min-width:34px;font-weight:700;color:var(--acc);}
+.tag{font-size:.74rem;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px;background:var(--acc-soft);color:var(--acc);}
+.tag.opt{background:var(--sunk);color:var(--muted);}
+.q .kill{background:none;border:none;color:var(--muted);font-size:1rem;padding:3px 6px;}
+.addq{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.addq input{flex:1;min-width:170px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);}
+.gfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;color:var(--muted);font-size:.92rem;}
+.gfoot input[type=date]{padding:5px 9px;border:2px solid var(--line);border-radius:9px;background:var(--bg);}
+
+/* panels */
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:16px 18px;margin:16px 0;}
+.panel h2{font-size:1.12rem;margin-bottom:8px;}
+.panel .lead{color:var(--muted);margin-bottom:12px;}
+.rules{background:var(--sunk);border:none;}
+.rules ol{margin:0;padding-left:22px;}
+.rules li+li{margin-top:6px;}
+.fields label{display:block;margin-bottom:10px;}
+.fields span{display:block;font-weight:700;margin-bottom:3px;font-size:.95rem;}
+.fields input{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);}
+.jots{list-style:none;margin:0 0 10px;padding:0;}
+.jots li{display:flex;gap:8px;align-items:flex-start;padding:7px 2px;}
+.jots li+li{border-top:1px dashed var(--line);}
+.jots li.struck span{text-decoration:line-through;color:var(--muted);}
+.jots li span{flex:1;}
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr;}
+@media (max-width:700px){.two{grid-template-columns:1fr;} .quest{font-size:1.45rem;} .hero{box-shadow:5px 5px 0 var(--shadow);}}
+table{width:100%;border-collapse:collapse;font-size:.93rem;}
+.scroll{overflow-x:auto;}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap;}
+th{color:var(--muted);font-weight:700;}
+tr.cleared td:first-child{color:var(--win);font-weight:700;}
+tfoot td{font-weight:800;border-bottom:none;}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(18px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center;z-index:9;}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div>
+      <h1>Thesis Gym Challenge</h1>
+      <p class="sub">Do learning rates in RL-ARD decrease with repeated exposure to a stimulus pair?</p>
+    </div>
+    <div class="scores">
+      <span class="chip"><b id="sXP">0</b> XP</span>
+      <span class="chip"><b id="sBadges">0</b>/9 badges</span>
+      <span class="chip">Streak <b id="sStreak">0</b></span>
+    </div>
+  </header>
+  <div class="rankbar"><i id="rankFill" style="width:0%"></i></div>
+  <p class="ranktext" id="rankText"></p>
+
+  <section class="case">
+    <h2>Badge case</h2>
+    <div class="badges" id="badgeCase"></div>
+  </section>
+
+  <section class="hero" id="hero" aria-live="polite"></section>
+
+  <section class="panel rules">
+    <h2>House rules</h2>
+    <ol>
+      <li><b>One 25-minute quest.</b> Start the timer, do the quest, tick the box. You stop at 25 minutes even if it is not finished.</li>
+      <li><b>Ugly drafts count.</b> A badly written sentence earns the same XP as a good one. Polishing is a separate quest.</li>
+      <li><b>“Good enough” understanding.</b> You need enough to write the next sentence, nothing more. Confusion goes in the Question Box and you keep moving.</li>
+      <li><b>Shiny ideas are rewards, not work.</b> Park them, then spend them after a boring quest.</li>
+      <li><b>Boring sandwich.</b> 5 minutes shiny, 25 minutes boring, 5 minutes shiny. The button below runs it.</li>
+      <li><b>Bad day?</b> One tick is a full day, and every quest pays double. Switch it on in the quest card.</li>
+    </ol>
+  </section>
+
+  <div id="gyms"></div>
+
+  <div class="two">
+    <section class="panel">
+      <h2>Question Box</h2>
+      <p class="lead">Park the confusion here instead of stopping. Tap a question to cross it out once you can answer it.</p>
+      <ul class="jots" id="qbList"></ul>
+      <div class="addq">
+        <input type="text" id="qbInput" placeholder="What am I confused about?" aria-label="New question">
+        <button class="btn sm" data-act="addq">Park it</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Parking Lot</h2>
+      <p class="lead">Shiny side tasks live here until you have earned them. Tap one to mark it spent.</p>
+      <ul class="jots" id="plList"></ul>
+      <div class="addq">
+        <input type="text" id="plInput" placeholder="Exciting idea to save for later" aria-label="New shiny idea">
+        <button class="btn sm" data-act="addp">Park it</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel fields">
+    <h2>Reward menu</h2>
+    <p class="lead">Decide these now, while you are not tired. Vague rewards do not work.</p>
+    <label><span>At 50 XP</span><input type="text" data-reward="r50" placeholder="A snack, or one ranked battle"></label>
+    <label><span>At 200 XP</span><input type="text" data-reward="r200" placeholder="An episode, or a café visit"></label>
+    <label><span>Every badge</span><input type="text" data-reward="rBadge" placeholder="A new team build, or a small purchase"></label>
+    <label><span>Champion, week 8</span><input type="text" data-reward="rChamp" placeholder="Something big"></label>
+  </section>
+
+  <section class="panel">
+    <h2>XP tracker</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Week</th><th>Badge</th><th>Quests</th><th>XP</th><th>Reward claimed</th></tr></thead>
+        <tbody id="xpRows"></tbody>
+        <tfoot><tr><td colspan="2">Total</td><td id="tQ"></td><td id="tXP"></td><td></td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <div class="foot">
+    <button class="btn sm soft" data-act="expand">Open every gym</button>
+    <button class="btn sm soft" data-act="collapse">Close every gym</button>
+    <button class="btn sm soft" data-act="reset">Start the challenge over</button>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="thesis-gym-v2";
+
+var PLAN=[
+ {id:"w0",name:"Starter Badge",week:"Week 0",label:"Starter",start:"2026-11-27",end:"2026-11-29",acc:"#8E7F6B",accSoft:"#EFE8DD",shape:0,
+  goal:"Set the game up so that starting costs zero effort.",
+  quests:[
+   {d:"Fri",t:"Create one folder Thesis/ with subfolders 01_reading, 02_proposal, 03_analysis, 04_thesis."},
+   {d:"Fri",t:"Put the 3 core articles and the Thesis Manual in 01_reading."},
+   {d:"Sat",t:"Create an empty Proposal_v0 with headings only: Introduction, Research Question, Hypotheses, Method, Analysis Plan, References."},
+   {d:"Sat",t:"Find the official proposal deadline and the second-assessor deadline in the Thesis Manual, then correct the dates on every gym below."},
+   {d:"Sun",t:"Fill in the reward menu at the bottom of this page."},
+   {d:"Sun",t:"Email Birte asking for a fixed meeting slot every 2 weeks. Two sentences is enough."}
+  ]},
+ {id:"w1",name:"Boulder Badge",week:"Week 1",label:"Boulder",start:"2026-11-30",end:"2026-12-06",acc:"#6E7B8C",accSoft:"#E2E7EE",shape:1,
+  goal:"A one-page cheat sheet: RL-ARD explained for a first-year. Enough to explain it, not all of it.",
+  quests:[
+   {d:"Mon",t:"Read only the abstract and figures of article 1. Write 3 bullets: what they asked, what they did, what they found."},
+   {d:"Mon",t:"Same for article 2: abstract and figures only, 3 bullets."},
+   {d:"Tue",t:"Same for article 3: abstract and figures only, 3 bullets."},
+   {d:"Tue",t:"Write a one-sentence definition of reinforcement learning in your own words."},
+   {d:"Wed",t:"Write one-sentence definitions of learning rate, prediction error, and Q-value."},
+   {d:"Wed",t:"Write one-sentence definitions of evidence accumulation, drift rate, and threshold."},
+   {d:"Thu",t:"Write one sentence on how RL-ARD links learned values to choices and response times."},
+   {d:"Thu",t:"Write one sentence on what repeated exposure to a stimulus pair means in the task."},
+   {d:"Fri",t:"Put it all on one page and title it “RL-ARD in plain words”."},
+   {d:"Sat",t:"Explain the cheat sheet out loud for 2 minutes, to a friend, a pet, or a voice memo.",opt:true}
+  ]},
+ {id:"w2",name:"Cascade Badge",week:"Week 2",label:"Cascade",start:"2026-12-07",end:"2026-12-13",acc:"#2F7FD4",accSoft:"#DCEAFA",shape:2,
+  goal:"A research question and hypotheses, sent to Birte. Five bad versions come first.",
+  quests:[
+   {d:"Mon",t:"Write 5 deliberately bad research questions in 10 minutes. Judging them is not allowed."},
+   {d:"Mon",t:"Pick the least bad one and mark it."},
+   {d:"Tue",t:"Rewrite it as: Does [learning rate] in RL-ARD [decrease] with [repeated exposure to the same stimulus pair] in [dataset/task]?"},
+   {d:"Tue",t:"Write H1 in one sentence: what you expect."},
+   {d:"Wed",t:"Write the alternative in one sentence: what it looks like if learning rates stay constant."},
+   {d:"Wed",t:"Write 2 sentences on why this matters, the gap. Use the cheat sheet."},
+   {d:"Thu",t:"Name the model comparison: list the models, for example a constant learning rate model and a decreasing learning rate model."},
+   {d:"Thu",t:"Write one sentence on what result would support H1."},
+   {d:"Fri",t:"Send the RQ, hypotheses, and model list to Birte. Subject line: RQ draft for feedback.",elite:true}
+  ]},
+ {id:"w3",name:"Thunder Badge",week:"Week 3",label:"Thunder",start:"2026-12-14",end:"2026-12-20",acc:"#C9921B",accSoft:"#FAEED1",shape:3,
+  goal:"A full proposal draft v1. Ugly is the target, not the risk.",
+  quests:[
+   {d:"Mon",t:"Introduction paragraph 1: what reinforcement learning is. Reuse the cheat sheet."},
+   {d:"Mon",t:"Introduction paragraph 2: what RL-ARD adds, choices and response times together."},
+   {d:"Tue",t:"Introduction paragraph 3: what is known about learning rates changing over time."},
+   {d:"Tue",t:"Introduction paragraph 4: the gap, then the RQ and hypotheses."},
+   {d:"Wed",t:"Method: describe the dataset, participants, task, number of trials. Copy the facts from the original article."},
+   {d:"Wed",t:"Method: describe the models in plain words, one paragraph per model."},
+   {d:"Thu",t:"Analysis plan: hierarchical Bayesian estimation with EMC2, the comparison criterion, and what counts as support."},
+   {d:"Thu",t:"Write 3 sentences on limitations or risks."},
+   {d:"Fri",t:"Add all references in APA 7. This one is shiny, so spend it as a reward."},
+   {d:"Sat",t:"Send draft v1 to Birte before the holidays.",elite:true}
+  ]},
+ {id:"w4",name:"Rainbow Badge",week:"Week 4",label:"Rainbow",start:"2026-12-21",end:"2026-12-27",acc:"#C4458C",accSoft:"#FAE0EF",shape:4,holiday:true,
+  goal:"Analysis environment ready. Holiday mode: three ticks is a full week.",
+  quests:[
+   {d:"",t:"Install or update R, RStudio, and EMC2."},
+   {d:"",t:"Run one EMC2 example or tutorial model until it finishes."},
+   {d:"",t:"Open the dataset and write down the column names and what each one means."},
+   {d:"",t:"Review the Question Box and cross out everything you can now answer."}
+  ]},
+ {id:"w5",name:"Soul Badge",week:"Week 5",label:"Soul",start:"2026-12-28",end:"2027-01-03",acc:"#8B51C4",accSoft:"#EDE0F8",shape:5,holiday:true,
+  goal:"Feedback processed and proposal v2 ready. Holiday mode: three ticks is a full week.",
+  quests:[
+   {d:"",t:"Copy Birte’s feedback into a list, one comment per line."},
+   {d:"",t:"Sort the comments into quick fix and needs thinking."},
+   {d:"",t:"Do all the quick fixes. One comment is one quest."},
+   {d:"",t:"For each needs-thinking comment, write one ugly sentence of response."},
+   {d:"",t:"Save it as Proposal_v2."}
+  ]},
+ {id:"w6",name:"Marsh Badge",week:"Week 6",label:"Marsh",start:"2027-01-04",end:"2027-01-10",acc:"#3F8296",accSoft:"#DCEDF2",shape:6,
+  goal:"Proposal submitted for second-assessor approval.",
+  quests:[
+   {d:"Mon",t:"Check the proposal against the Thesis Manual checklist and tick each required section."},
+   {d:"Mon",t:"Check the word count and the formatting rules."},
+   {d:"Tue",t:"Read the proposal once, out loud, and fix only the sentences that sound wrong."},
+   {d:"Tue",t:"Send v2 to Birte for a final OK.",elite:true},
+   {d:"Thu",t:"Submit the proposal."},
+   {d:"Fri",t:"Descriptive statistics only: accuracy and mean response time per exposure block. Check with Birte that this is allowed before approval."},
+   {d:"Sat",t:"Make one plot of accuracy across repeated exposures. Shiny, so use it as a reward."}
+  ]},
+ {id:"w7",name:"Volcano Badge",week:"Week 7",label:"Volcano",start:"2027-01-11",end:"2027-01-17",acc:"#C13C2F",accSoft:"#FADFDC",shape:7,
+  goal:"Thesis method section written and the first model test run.",
+  quests:[
+   {d:"Mon",t:"Turn the proposal method into the thesis method: Participants."},
+   {d:"Mon",t:"Task and procedure."},
+   {d:"Tue",t:"Models: one paragraph per model, plain words first, then the equation."},
+   {d:"Tue",t:"Estimation and model comparison."},
+   {d:"Wed",t:"Write the EMC2 script for the constant learning rate model."},
+   {d:"Thu",t:"Test it on a small subset, for example 3 participants, so it runs fast."},
+   {d:"Fri",t:"Write the script for the decreasing learning rate model."},
+   {d:"Sat",t:"If approval is in, start the full fits overnight. If not, keep testing on subsets."}
+  ]},
+ {id:"w8",name:"Earth Badge",week:"Week 8",label:"Earth",start:"2027-01-18",end:"2027-01-24",acc:"#6B8F26",accSoft:"#E9F2D5",shape:8,
+  goal:"Thesis skeleton complete and a check-in with Birte. Clear this and you are Champion.",
+  quests:[
+   {d:"Mon",t:"Create Thesis_v0 with all APA headings: Title page, Abstract, Introduction, Method, Results, Discussion, References."},
+   {d:"Mon",t:"Paste the proposal introduction into the thesis introduction."},
+   {d:"Tue",t:"Paste the method section from week 7."},
+   {d:"Tue",t:"Results: write the descriptive statistics paragraph and add the week 6 plot."},
+   {d:"Wed",t:"Results: write empty subheadings for model fit, model comparison, and parameter estimates."},
+   {d:"Thu",t:"Check that the fits converged, or note what failed in the Question Box."},
+   {d:"Fri",t:"Send the skeleton and a short progress update to Birte."},
+   {d:"Sun",t:"Count your XP and claim the Champion reward."}
+  ]}
+];
+
+var RANKS=[[0,"Novice Trainer"],[150,"Rookie Trainer"],[400,"Gym Challenger"],[750,"Ace Trainer"],[1150,"Gym Leader"],[1600,"Elite Four"],[2020,"Champion"]];
+var DAY=86400000;
+
+function uid(){return Math.random().toString(36).slice(2,9);}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function parse(s){var p=String(s).split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function today(){var d=new Date();d.setHours(0,0,0,0);return d;}
+function prettyDate(s){var d=parse(s);return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});}
+
+function seed(){
+  var s={xp:0,streak:0,lastDay:null,badDay:false,rewards:{},questions:[],parking:[],weeks:[]};
+  PLAN.forEach(function(w){
+    s.weeks.push({
+      id:w.id,start:w.start,end:w.end,claimed:false,badgeXP:0,
+      quests:w.quests.map(function(q,i){
+        return {id:w.id+"q"+i,d:q.d||"",t:q.t,elite:!!q.elite,opt:!!q.opt,done:false,xp:0};
+      })
+    });
+  });
+  return s;
+}
+var S;
+function load(){
+  try{var raw=localStorage.getItem(KEY);if(raw){S=JSON.parse(raw);if(S&&S.weeks&&S.weeks.length===PLAN.length)return;}}catch(e){}
+  S=seed();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function meta(id){for(var i=0;i<PLAN.length;i++)if(PLAN[i].id===id)return PLAN[i];}
+function week(id){for(var i=0;i<S.weeks.length;i++)if(S.weeks[i].id===id)return S.weeks[i];}
+
+function required(w){var m=meta(w.id);var n=w.quests.filter(function(q){return !q.opt;});
+  return m.holiday?Math.min(3,n.length):n.length;}
+function doneCount(w){return w.quests.filter(function(q){return q.done;}).length;}
+function reqDone(w){return w.quests.filter(function(q){return q.done&&!q.opt;}).length;}
+function cleared(w){return reqDone(w)>=required(w);}
+function progress(w){var r=required(w);return r?Math.min(1,reqDone(w)/r):0;}
+
+function status(w){
+  if(cleared(w))return "cleared";
+  var t=today().getTime(),s=parse(w.start).getTime(),e=parse(w.end).getTime();
+  if(t<s)return "upcoming";
+  if(t>e)return "overdue";
+  return "live";
+}
+function danger(w){
+  var st=status(w);
+  if(st==="cleared")return 0;
+  if(st==="upcoming")return 0.05;
+  if(st==="overdue")return 1;
+  var s=parse(w.start).getTime(),e=parse(w.end).getTime()+DAY;
+  var frac=Math.min(1,Math.max(0,(Date.now()-s)/(e-s)));
+  return Math.min(1,frac*(1-0.75*progress(w)));
+}
+function daysLeft(w){return Math.round((parse(w.end).getTime()-today().getTime())/DAY);}
+
+/* ---------- art ---------- */
+var PALETTE_EYE="#121A28";
+function monster(shape,col,mood,scale){
+  var body;
+  switch(shape%4){
+    case 0: body='<path d="M10 82 Q2 44 22 24 Q50 2 78 24 Q98 44 90 82 l-11 -9 l-9 10 l-10 -10 l-10 10 l-9 -10z"/>';break;
+    case 1: body='<path d="M14 84 Q6 50 18 30 L8 12 L30 22 Q50 8 70 22 L92 12 L82 30 Q94 50 86 84 l-12 -8 l-11 9 l-13 -9 l-11 9z"/>';break;
+    case 2: body='<ellipse cx="50" cy="52" rx="42" ry="34"/><path d="M12 70 q10 20 20 12 M88 70 q-10 20 -20 12"/>';break;
+    default: body='<path d="M50 6 L92 42 L78 84 H22 L8 42 Z"/>';
+  }
+  var face;
+  if(mood==="down"){
+    face='<path d="M32 40 l12 12 M44 40 l-12 12 M56 40 l12 12 M68 40 l-12 12" stroke="'+PALETTE_EYE+'" stroke-width="4" stroke-linecap="round" fill="none"/>'+
+         '<path d="M42 66 q8 -7 16 0" stroke="'+PALETTE_EYE+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  }else if(mood==="asleep"){
+    face='<path d="M30 44 q8 7 16 0 M54 44 q8 7 16 0" stroke="'+PALETTE_EYE+'" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+         '<path d="M42 62 q8 5 16 0" stroke="'+PALETTE_EYE+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  }else if(mood==="rage"){
+    face='<path d="M26 30 l18 9 M74 30 l-18 9" stroke="'+PALETTE_EYE+'" stroke-width="5" stroke-linecap="round"/>'+
+         '<circle cx="38" cy="46" r="8" fill="#fff"/><circle cx="62" cy="46" r="8" fill="#fff"/>'+
+         '<circle cx="40" cy="47" r="4" fill="'+PALETTE_EYE+'"/><circle cx="60" cy="47" r="4" fill="'+PALETTE_EYE+'"/>'+
+         '<path d="M34 66 q16 -16 32 0 l-5 -3 l-5 5 l-6 -5 l-5 5 l-6 -5z" fill="'+PALETTE_EYE+'"/>';
+  }else{
+    face='<circle cx="38" cy="44" r="8" fill="#fff"/><circle cx="62" cy="44" r="8" fill="#fff"/>'+
+         '<circle cx="39" cy="45" r="4" fill="'+PALETTE_EYE+'"/><circle cx="63" cy="45" r="4" fill="'+PALETTE_EYE+'"/>'+
+         '<path d="M40 64 h20" stroke="'+PALETTE_EYE+'" stroke-width="4" stroke-linecap="round"/>';
+  }
+  var flip=mood==="down"?' transform="rotate(14 50 50)"':"";
+  return '<svg viewBox="0 0 100 92" role="img" aria-label="Gym monster"'+flip+'>'+
+    '<g fill="'+col+'" stroke="'+PALETTE_EYE+'" stroke-width="4" stroke-linejoin="round">'+body+'</g>'+face+'</svg>';
+}
+function trainer(){
+  return '<svg viewBox="0 0 60 78" role="img" aria-label="You">'+
+  '<circle cx="30" cy="17" r="13" fill="#F0B27A" stroke="'+PALETTE_EYE+'" stroke-width="3.5"/>'+
+  '<path d="M16 12 q14 -12 28 0 l2 -5 q-16 -10 -32 0z" fill="'+PALETTE_EYE+'"/>'+
+  '<circle cx="25" cy="18" r="2" fill="'+PALETTE_EYE+'"/><circle cx="35" cy="18" r="2" fill="'+PALETTE_EYE+'"/>'+
+  '<path d="M25 24 q5 4 10 0" stroke="'+PALETTE_EYE+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+
+  '<path d="M30 31 v24 M30 38 l-14 9 M30 38 l16 -9 M30 55 l-11 17 M30 55 l11 17" stroke="'+PALETTE_EYE+'" stroke-width="4.5" fill="none" stroke-linecap="round"/>'+
+  '<path d="M46 29 l9 -13" stroke="'+PALETTE_EYE+'" stroke-width="4.5" stroke-linecap="round"/></svg>';
+}
+function badgeIcon(shape,col,earned){
+  var c=earned?col:"none",st=earned?PALETTE_EYE:"#9AA7B8";
+  var shapes=[
+   '<circle cx="24" cy="24" r="18"/>',
+   '<path d="M24 5 l16 10 v18 l-16 10 l-16 -10 V15z"/>',
+   '<path d="M24 4 q10 14 16 20 q-6 20 -16 20 q-10 0 -16 -20 q6 -6 16 -20z"/>',
+   '<path d="M26 4 L10 26 h11 l-5 18 L38 20 H26z"/>',
+   '<path d="M24 6 l6 12 l13 2 l-9 9 l2 13 l-12 -6 l-12 6 l2 -13 l-9 -9 l13 -2z"/>',
+   '<path d="M24 42 C6 28 8 10 20 10 c4 0 4 4 4 4 s0 -4 4 -4 c12 0 14 18 -4 32z"/>',
+   '<path d="M8 24 q8 -16 16 0 q8 16 16 0 q-8 16 -16 0 q-8 -16 -16 0z"/>',
+   '<path d="M24 4 q10 12 10 22 a10 10 0 0 1 -20 0 q0 -10 10 -22z"/>',
+   '<path d="M6 30 h36 v10 H6z M12 30 q12 -24 24 0z"/>'
+  ];
+  return '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="'+c+'" stroke="'+st+'" stroke-width="3" stroke-linejoin="round">'+shapes[shape%9]+'</g></svg>';
+}
+
+/* ---------- xp & ranks ---------- */
+function totalXP(){
+  var x=0;
+  S.weeks.forEach(function(w){x+=w.badgeXP;w.quests.forEach(function(q){x+=q.xp;});});
+  return x;
+}
+function rank(){
+  var i=0;for(var k=0;k<RANKS.length;k++)if(totalXP()>=RANKS[k][0])i=k;
+  var nxt=RANKS[i+1];
+  return {name:RANKS[i][1],next:nxt?nxt[1]:null,
+    pct:nxt?Math.round((totalXP()-RANKS[i][0])/(nxt[0]-RANKS[i][0])*100):100,
+    toGo:nxt?nxt[0]-totalXP():0};
+}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");
+  clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on");},2900);}
+function touchStreak(){
+  var td=iso(today());
+  if(S.lastDay===td)return;
+  var y=new Date(today().getTime()-DAY);
+  S.streak=(S.lastDay===iso(y))?S.streak+1:1;
+  S.lastDay=td;
+}
+
+var knock=false;
+function tick(wid,qid,on){
+  var w=week(wid),q=null;
+  for(var i=0;i<w.quests.length;i++)if(w.quests[i].id===qid)q=w.quests[i];
+  if(!q||q.done===on)return;
+  var wasClear=cleared(w);
+  q.done=on;
+  if(on){
+    var base=q.elite?150:10;
+    q.xp=S.badDay?base*2:base;
+    touchStreak();
+    knock=true;
+    var msg=q.elite?"Elite Four quest cleared. +"+q.xp+" XP.":"+"+q.xp+" XP. The monster staggers back.";
+    if(!wasClear&&cleared(w)){
+      w.badgeXP=100;
+      msg=meta(w.id).name+" earned. +"+(q.xp+100)+" XP. Claim your badge reward.";
+    }
+    toast(msg);
+  }else{
+    q.xp=0;
+    if(wasClear&&!cleared(w))w.badgeXP=0;
+  }
+  save();render();
+}
+
+/* ---------- timer ---------- */
+var tLeft=1500,tRun=false,tId=null,tPhase="Quest sprint",tQueue=[];
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function stopTimer(){clearInterval(tId);tRun=false;tQueue=[];tLeft=1500;tPhase="Quest sprint";}
+function runTimer(secs,phase,queue){
+  clearInterval(tId);tLeft=secs;tPhase=phase;tRun=true;tQueue=queue||[];
+  tId=setInterval(function(){
+    tLeft--;
+    var el=document.getElementById("clock");if(el)el.textContent=fmt(tLeft);
+    if(tLeft<=0){
+      clearInterval(tId);
+      if(tQueue.length){var n=tQueue.shift();toast(n.say);runTimer(n.secs,n.phase,tQueue);render();}
+      else{tRun=false;tLeft=1500;tPhase="Quest sprint";toast("Timer done. Stop here, or tick the quest if it is finished.");render();}
+    }
+  },1000);
+  render();
+}
+
+/* ---------- render ---------- */
+function activeWeek(){
+  for(var i=0;i<S.weeks.length;i++)if(!cleared(S.weeks[i]))return S.weeks[i];
+  return null;
+}
+function nextQuest(w){
+  if(!w)return null;
+  for(var i=0;i<w.quests.length;i++)if(!w.quests[i].done)return w.quests[i];
+  return null;
+}
+function moodOf(w){
+  if(cleared(w))return "down";
+  var d=danger(w);
+  if(status(w)==="overdue")return "rage";
+  if(d>0.62)return "rage";
+  if(d>0.28)return "awake";
+  return "asleep";
+}
+var SAY={
+ asleep:"The gym monster is dozing. This is the cheapest possible moment to tick one box.",
+ awake:"It has noticed you. One quest is enough to push it back down the field.",
+ rage:"It is right on top of you. Do not plan, do not read more. Pick the smallest thing and start the timer.",
+ down:"Knocked out. Badge earned. Go and claim the reward you wrote down."
+};
+
+function render(){
+  var xp=totalXP(),r=rank();
+  var badges=S.weeks.filter(cleared).length;
+  document.getElementById("sXP").textContent=xp;
+  document.getElementById("sBadges").textContent=badges;
+  document.getElementById("sStreak").textContent=S.streak;
+  document.getElementById("rankFill").style.width=r.pct+"%";
+  document.getElementById("rankText").textContent=r.next?(r.name+" — "+r.toGo+" XP to "+r.next):"Champion. All of it, done.";
+
+  document.getElementById("badgeCase").innerHTML=S.weeks.map(function(w){
+    var m=meta(w.id),got=cleared(w);
+    return '<div class="badge'+(got?" earned":"")+'" title="'+esc(m.name)+'">'+badgeIcon(m.shape,m.acc,got)+'<span>'+esc(m.label)+'</span></div>';
+  }).join("");
+
+  /* hero */
+  var aw=activeWeek(),hero=document.getElementById("hero");
+  if(!aw){
+    hero.style.setProperty("--acc","#6B8F26");hero.style.setProperty("--acc-soft","#E9F2D5");
+    hero.innerHTML='<div class="gymline"><span>Champion</span><span>'+xp+' XP</span></div>'+
+     '<div class="body"><p class="kicker">Nothing left on the board.</p><h2 class="quest">You cleared all nine gyms.</h2>'+
+     '<p class="questmeta">Claim the Champion reward, then add the next thing you are afraid of.</p></div>';
+  }else{
+    var m=meta(aw.id),q=nextQuest(aw),mood=moodOf(aw),d=danger(aw);
+    var pos=94-d*72, size=78+d*48;
+    var dl=daysLeft(aw),st=status(aw);
+    var when=st==="upcoming"?("starts "+prettyDate(aw.start)):st==="overdue"?(Math.abs(dl)+" days over"):dl===0?"last day":(dl+" days left");
+    hero.style.setProperty("--acc",m.acc);hero.style.setProperty("--acc-soft",m.accSoft);
+    hero.innerHTML=
+     '<div class="gymline"><span>'+esc(m.week)+": "+esc(m.name)+'</span><span>'+when+" · "+reqDone(aw)+"/"+required(aw)+' quests</span></div>'+
+     '<div class="arena"><div class="ground"></div><div class="you">'+trainer()+'</div>'+
+       '<div class="mon '+(mood==="rage"?"rage":mood==="down"?"":"breathe")+(knock?" knock":"")+'" style="left:'+pos+'%;width:'+size+'px;transform:translateX(-100%)">'+monster(m.shape,m.acc,mood)+'</div></div>'+
+     '<div class="saybox"><p>'+SAY[mood]+'</p></div>'+
+     '<div class="body">'+
+       (q?('<p class="kicker">Do only this. Nothing else is on your list.</p>'+
+           '<h2 class="quest">'+esc(q.t)+'</h2>'+
+           '<p class="questmeta">'+(q.d?q.d+" · ":"")+esc(m.week)+(q.elite?" · Elite Four quest, 150 XP":"")+(S.badDay?" · bad day, double XP":"")+'</p>'+
+           '<div class="row">'+
+             '<button class="btn go" data-act="hit" data-w="'+aw.id+'" data-q="'+q.id+'">Done — hit the monster</button>'+
+             '<button class="btn" data-act="sprint">'+(tRun?"Stop timer":"Start 25-minute quest")+'</button>'+
+             '<span class="clock" id="clock">'+fmt(tLeft)+'</span>'+
+             '<span class="phase">'+(tRun?tPhase:"")+'</span>'+
+           '</div>'+
+           '<div class="row" style="margin-top:10px">'+
+             '<button class="btn soft" data-act="shrink">Too big?</button>'+
+             '<button class="btn soft" data-act="sandwich">Boring sandwich</button>'+
+             '<button class="btn soft" data-act="badday" aria-pressed="'+(S.badDay?"true":"false")+'">Bad day: '+(S.badDay?"on":"off")+'</button>'+
+           '</div>'+
+           '<div class="shrink" id="shrinkBox" hidden>'+
+             '<p>Then make it smaller. Which one is true right now?</p>'+
+             '<div class="row">'+
+               '<button class="btn sm" data-act="split" data-w="'+aw.id+'" data-q="'+q.id+'" data-k="five">I cannot start — do 5 minutes only</button>'+
+               '<button class="btn sm" data-act="split" data-w="'+aw.id+'" data-q="'+q.id+'" data-k="ugly">I cannot get it right — write the ugly version</button>'+
+               '<button class="btn sm" data-act="split" data-w="'+aw.id+'" data-q="'+q.id+'" data-k="ask">I do not understand it — write down the question</button>'+
+               '<button class="btn sm" data-act="split" data-w="'+aw.id+'" data-q="'+q.id+'" data-k="open">I am avoiding it — just open the file</button>'+
+             '</div>'+
+           '</div>')
+        :'<p class="kicker">Everything here is ticked.</p><h2 class="quest">'+esc(m.name)+' is yours.</h2>')+
+     '</div>';
+    if(knock){knock=false;}
+  }
+
+  /* gyms */
+  document.getElementById("gyms").innerHTML=S.weeks.map(function(w){
+    var m=meta(w.id),st=status(w),cl=cleared(w),d=danger(w),dl=daysLeft(w);
+    var open=(aw&&aw.id===w.id);
+    var whenCls=cl?"done":st==="overdue"?"late":st==="live"?"now":"";
+    var whenTxt=cl?"Cleared":st==="upcoming"?(prettyDate(w.start)+" – "+prettyDate(w.end)):st==="overdue"?(Math.abs(dl)+" days over"):dl===0?"Last day":(dl+" days left");
+    return '<details class="gym'+(cl?" cleared":"")+(st==="upcoming"&&!open?" locked":"")+'" style="--acc:'+m.acc+';--acc-soft:'+m.accSoft+'" '+(open?"open":"")+' data-w="'+w.id+'">'+
+     '<summary><div class="ghead"><div class="gtitle">'+badgeIcon(m.shape,m.acc,cl)+
+       '<div><h3>'+esc(m.week)+": "+esc(m.name)+'</h3><small>'+doneCount(w)+" of "+w.quests.length+" quests · "+(m.holiday?"holiday mode, 3 ticks clears it":"")+(m.holiday?"":prettyDate(w.start)+" – "+prettyDate(w.end))+'</small></div></div>'+
+       '<span class="when '+whenCls+'">'+whenTxt+'</span></div>'+
+       '<div class="track"><div class="rail"></div><div class="me">'+trainer()+'</div>'+
+         '<div class="mini" style="left:'+(90-d*76)+'%">'+monster(m.shape,m.acc,moodOf(w))+'</div></div>'+
+     '</summary>'+
+     '<p class="goal">'+esc(m.goal)+'</p>'+
+     '<ul class="qlist">'+w.quests.map(function(q){
+       return '<li class="q'+(q.done?" ticked":"")+'">'+
+        '<input type="checkbox" id="x'+q.id+'" '+(q.done?"checked":"")+' data-w="'+w.id+'" data-q="'+q.id+'">'+
+        '<label for="x'+q.id+'">'+(q.d?'<span class="day">'+q.d+'</span>':"")+esc(q.t)+
+          (q.elite?'<span class="tag">Elite Four</span>':"")+(q.opt?'<span class="tag opt">optional</span>':"")+'</label>'+
+        '<button class="kill" aria-label="Remove quest" data-act="delq" data-w="'+w.id+'" data-q="'+q.id+'">✕</button></li>';
+     }).join("")+'</ul>'+
+     '<div class="addq"><input type="text" id="add'+w.id+'" placeholder="Add a smaller quest" aria-label="Add a quest to '+esc(m.week)+'">'+
+       '<button class="btn sm" data-act="addquest" data-w="'+w.id+'">Add quest</button></div>'+
+     '<div class="gfoot"><label>Starts <input type="date" value="'+w.start+'" data-act="start" data-w="'+w.id+'"></label>'+
+       '<label>Due <input type="date" value="'+w.end+'" data-act="end" data-w="'+w.id+'"></label>'+
+       '<span>'+(cl?"Badge earned, 100 XP":"Badge at "+required(w)+" required quests")+'</span></div>'+
+     '</details>';
+  }).join("");
+
+  /* jots */
+  document.getElementById("qbList").innerHTML=S.questions.length?S.questions.map(function(j){
+    return '<li class="'+(j.off?"struck":"")+'"><span data-act="togq" data-i="'+j.id+'" tabindex="0" role="button">'+esc(j.t)+'</span>'+
+      '<button class="kill" aria-label="Delete" data-act="delj" data-list="questions" data-i="'+j.id+'">✕</button></li>';
+  }).join(""):'<li><span style="color:var(--muted)">Empty. Next time you freeze, the thing that froze you goes here.</span></li>';
+  document.getElementById("plList").innerHTML=S.parking.length?S.parking.map(function(j){
+    return '<li class="'+(j.off?"struck":"")+'"><span data-act="togp" data-i="'+j.id+'" tabindex="0" role="button">'+esc(j.t)+'</span>'+
+      '<button class="kill" aria-label="Delete" data-act="delj" data-list="parking" data-i="'+j.id+'">✕</button></li>';
+  }).join(""):'<li><span style="color:var(--muted)">Empty. The next shiny distraction goes here instead of into your day.</span></li>';
+
+  document.querySelectorAll("[data-reward]").forEach(function(el){el.value=S.rewards[el.dataset.reward]||"";});
+
+  /* table */
+  var tq=0,tn=0,tx=0;
+  document.getElementById("xpRows").innerHTML=S.weeks.map(function(w){
+    var m=meta(w.id),x=w.badgeXP;w.quests.forEach(function(q){x+=q.xp;});
+    tq+=doneCount(w);tn+=w.quests.length;tx+=x;
+    return '<tr class="'+(cleared(w)?"cleared":"")+'"><td>'+esc(m.week)+'</td><td>'+esc(m.label)+'</td>'+
+      '<td>'+doneCount(w)+" / "+w.quests.length+'</td><td>'+x+'</td>'+
+      '<td><input type="checkbox" '+(w.claimed?"checked":"")+' data-act="claim" data-w="'+w.id+'" aria-label="Reward claimed"></td></tr>';
+  }).join("");
+  document.getElementById("tQ").textContent=tq+" / "+tn;
+  document.getElementById("tXP").textContent=tx;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-act]");if(!t)return;
+  var a=t.dataset.act,w=t.dataset.w?week(t.dataset.w):null;
+  if(a==="hit"){tick(t.dataset.w,t.dataset.q,true);}
+  else if(a==="shrink"){var b=document.getElementById("shrinkBox");if(b)b.hidden=!b.hidden;}
+  else if(a==="sprint"){if(tRun){stopTimer();render();}else{runTimer(1500,"Quest sprint");}}
+  else if(a==="sandwich"){
+    runTimer(300,"Shiny warm-up, 5 min",[
+      {secs:1500,phase:"Boring quest, 25 min",say:"Warm-up over. Boring quest now, 25 minutes."},
+      {secs:300,phase:"Shiny reward, 5 min",say:"Quest time done. Take the 5-minute shiny reward."}
+    ]);
+    toast("Sandwich started: 5 shiny, 25 boring, 5 shiny.");
+  }
+  else if(a==="badday"){S.badDay=!S.badDay;save();render();
+    toast(S.badDay?"Bad day mode on. One tick is a full day, and everything pays double.":"Bad day mode off.");}
+  else if(a==="split"){
+    var idx=-1;for(var i=0;i<w.quests.length;i++)if(w.quests[i].id===t.dataset.q)idx=i;
+    var orig=w.quests[idx].t,k=t.dataset.k,txt;
+    if(k==="five")txt="5 minutes only, then stop: "+orig;
+    else if(k==="ugly")txt="Write the deliberately ugly version, wrong is allowed: "+orig;
+    else if(k==="open")txt="Just open the file and put the cursor in the right place: "+orig;
+    else txt="Write down the exact thing you do not understand, then park it: "+orig;
+    w.quests.splice(idx,0,{id:uid(),d:w.quests[idx].d,t:txt,elite:false,opt:true,done:false,xp:0});
+    save();render();toast("Smaller quest added. That one is now your only job.");
+  }
+  else if(a==="delq"){w.quests=w.quests.filter(function(q){return q.id!==t.dataset.q;});save();render();}
+  else if(a==="addquest"){
+    var inp=document.getElementById("add"+w.id);
+    if(inp&&inp.value.trim()){w.quests.push({id:uid(),d:"",t:inp.value.trim(),elite:false,opt:true,done:false,xp:0});save();render();}
+  }
+  else if(a==="addq"||a==="addp"){
+    var box=document.getElementById(a==="addq"?"qbInput":"plInput");
+    if(box.value.trim()){(a==="addq"?S.questions:S.parking).push({id:uid(),t:box.value.trim(),off:false});box.value="";save();render();}
+  }
+  else if(a==="togq"||a==="togp"){
+    var list=a==="togq"?S.questions:S.parking;
+    list.forEach(function(j){if(j.id===t.dataset.i)j.off=!j.off;});save();render();
+  }
+  else if(a==="delj"){S[t.dataset.list]=S[t.dataset.list].filter(function(j){return j.id!==t.dataset.i;});save();render();}
+  else if(a==="expand"||a==="collapse"){document.querySelectorAll("details.gym").forEach(function(d){d.open=(a==="expand");});}
+  else if(a==="reset"){if(confirm("Start over? XP, badges, questions and parked ideas are all cleared.")){S=seed();save();render();}}
+});
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Enter")return;
+  var t=e.target;
+  if(t.id==="qbInput"||t.id==="plInput"){e.preventDefault();
+    var list=t.id==="qbInput"?S.questions:S.parking;
+    if(t.value.trim()){list.push({id:uid(),t:t.value.trim(),off:false});t.value="";save();render();}}
+  else if(t.dataset&&t.dataset.act&&(t.dataset.act==="togq"||t.dataset.act==="togp")){t.click();}
+  else if(t.id&&t.id.indexOf("add")===0){var btn=document.querySelector('[data-act="addquest"][data-w="'+t.id.slice(3)+'"]');if(btn){e.preventDefault();btn.click();}}
+});
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.matches(".q input[type=checkbox]")){tick(t.dataset.w,t.dataset.q,t.checked);}
+  else if(t.dataset.act==="start"&&t.value){week(t.dataset.w).start=t.value;save();render();}
+  else if(t.dataset.act==="end"&&t.value){week(t.dataset.w).end=t.value;save();render();}
+  else if(t.dataset.act==="claim"){week(t.dataset.w).claimed=t.checked;save();}
+  else if(t.dataset.reward){S.rewards[t.dataset.reward]=t.value;save();}
+});
+document.addEventListener("input",function(e){
+  if(e.target.dataset&&e.target.dataset.reward){S.rewards[e.target.dataset.reward]=e.target.value;save();}
+});
+
+load();render();
+})();
+</script>
+</body>
+</html>
