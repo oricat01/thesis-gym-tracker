@@ -423,34 +423,114 @@ function daysLeft(w){return Math.round((parse(w.end).getTime()-today().getTime()
 
 /* ---------- art ---------- */
 var PALETTE_EYE="#121A28";
-function monster(shape,col,mood,scale){
-  var body;
-  switch(shape%4){
-    case 0: body='<path d="M10 82 Q2 44 22 24 Q50 2 78 24 Q98 44 90 82 l-11 -9 l-9 10 l-10 -10 l-10 10 l-9 -10z"/>';break;
-    case 1: body='<path d="M14 84 Q6 50 18 30 L8 12 L30 22 Q50 8 70 22 L92 12 L82 30 Q94 50 86 84 l-12 -8 l-11 9 l-13 -9 l-11 9z"/>';break;
-    case 2: body='<ellipse cx="50" cy="52" rx="42" ry="34"/><path d="M12 70 q10 20 20 12 M88 70 q-10 20 -20 12"/>';break;
-    default: body='<path d="M50 6 L92 42 L78 84 H22 L8 42 Z"/>';
+
+/* Each gym's monster is its own original creature: a distinct silhouette,
+   limb set and texture, not a recolored repeat. Shade is a darker version
+   of the gym accent, used for belly/underside/spot patterning. */
+function shade(hex,amt){
+  var h=hex.replace("#","");
+  var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);
+  r=Math.max(0,Math.min(255,r+amt));g=Math.max(0,Math.min(255,g+amt));b=Math.max(0,Math.min(255,b+amt));
+  return "#"+[r,g,b].map(function(v){return Math.round(v).toString(16).padStart(2,"0");}).join("");
+}
+
+function creatureParts(shape,col){
+  var dark=shade(col,-55), light=shade(col,45);
+  switch(shape%9){
+    case 0: /* Starter: round mossy puff, stubby arms, leaf-tuft */
+      return {
+        body:'<ellipse cx="50" cy="56" rx="38" ry="32" fill="'+col+'"/>'+
+             '<path d="M50 24 q-6 -14 -16 -14 q4 10 10 16z M50 24 q6 -14 16 -14 q-4 10 -10 16z" fill="'+light+'"/>'+
+             '<ellipse cx="50" cy="72" rx="26" ry="10" fill="'+dark+'" opacity=".5"/>'+
+             '<ellipse cx="16" cy="58" rx="9" ry="13" fill="'+col+'"/><ellipse cx="84" cy="58" rx="9" ry="13" fill="'+col+'"/>',
+        earBack:true, eyeY:48, mouthY:62, browY:38
+      };
+    case 1: /* Boulder: craggy rock, flat top, crack lines */
+      return {
+        body:'<path d="M12 86 L16 48 L34 18 L66 18 L84 48 L88 86 Z" fill="'+col+'"/>'+
+             '<path d="M30 86 L34 50 L50 28 L66 50 L70 86 Z" fill="'+dark+'" opacity=".35"/>'+
+             '<path d="M22 58 l10 -4 M70 56 l10 2 M40 40 l6 10" stroke="'+dark+'" stroke-width="2.5" fill="none" opacity=".6"/>',
+        eyeY:46, mouthY:64, browY:36
+      };
+    case 2: /* Cascade: droplet body, fin crests either side */
+      return {
+        body:'<path d="M50 10 C72 36 86 56 86 70 A36 30 0 0 1 14 70 C14 56 28 36 50 10Z" fill="'+col+'"/>'+
+             '<path d="M14 60 q-14 2 -16 -14 q10 0 18 8z M86 60 q14 2 16 -14 q-10 0 -18 8z" fill="'+light+'"/>'+
+             '<ellipse cx="50" cy="76" rx="22" ry="8" fill="'+dark+'" opacity=".4"/>',
+        eyeY:50, mouthY:66, browY:40
+      };
+    case 3: /* Thunder: angular spark body, jagged back fin */
+      return {
+        body:'<path d="M50 8 L80 34 L70 40 L92 58 L64 54 L74 86 L40 54 L50 60 L22 40 L38 36 Z" fill="'+col+'"/>',
+        eyeY:46, mouthY:62, browY:34, jagged:true
+      };
+    case 4: /* Rainbow (holiday): soft cloud-cat, round ears, fluffy */
+      return {
+        body:'<path d="M50 20 q30 0 34 28 q10 4 8 18 q-2 14 -18 16 H26 q-16 -2 -18 -16 q-2 -14 8 -18 q4 -28 34 -28Z" fill="'+col+'"/>'+
+             '<ellipse cx="50" cy="76" rx="24" ry="8" fill="'+light+'" opacity=".6"/>'+
+             '<circle cx="24" cy="32" r="9" fill="'+col+'"/><circle cx="76" cy="32" r="9" fill="'+col+'"/>',
+        eyeY:46, mouthY:62, browY:36
+      };
+    case 5: /* Soul (holiday): gentle ghost-blob, wispy base, half-lid eyes */
+      return {
+        body:'<path d="M50 12 C76 12 86 36 86 54 V70 q-6 10 -10 0 q-6 12 -12 0 q-6 12 -12 0 q-6 12 -12 0 q-4 10 -10 0 V54 C14 36 24 12 50 12Z" fill="'+col+'" opacity=".92"/>'+
+             '<ellipse cx="50" cy="40" rx="30" ry="18" fill="'+light+'" opacity=".4"/>',
+        eyeY:46, mouthY:60, browY:38, noLegs:true
+      };
+    case 6: /* Marsh: wide amphibian, big cheeks, webbed crest */
+      return {
+        body:'<ellipse cx="50" cy="58" rx="42" ry="28" fill="'+col+'"/>'+
+             '<path d="M20 36 q-8 -16 4 -24 q4 12 6 20z M80 36 q8 -16 -4 -24 q-4 12 -6 20z" fill="'+dark+'" opacity=".5"/>'+
+             '<ellipse cx="22" cy="60" rx="11" ry="9" fill="'+light+'" opacity=".7"/><ellipse cx="78" cy="60" rx="11" ry="9" fill="'+light+'" opacity=".7"/>',
+        eyeY:42, mouthY:68, browY:32, wide:true
+      };
+    case 7: /* Volcano: flame-crown body, pointed, ember spots */
+      return {
+        body:'<path d="M50 6 q6 16 -2 24 q10 -4 14 -16 q8 14 2 26 q10 -2 16 -14 q10 20 -2 36 q4 18 -12 28 H34 q-16 -10 -12 -28 q-12 -16 -2 -36 q6 12 16 14 q-6 -12 2 -26 q4 12 14 16 q-8 -8 -2 -24Z" fill="'+col+'"/>'+
+             '<circle cx="36" cy="58" r="4" fill="'+light+'" opacity=".8"/><circle cx="64" cy="66" r="3" fill="'+light+'" opacity=".8"/>',
+        eyeY:62, mouthY:78, browY:52, noLegs:true
+      };
+    default: /* Earth (boss): armored quad body, horn-plates, planted stance */
+      return {
+        body:'<path d="M50 14 L70 26 L82 24 L78 40 Q94 52 86 70 L92 70 L84 84 H16 L8 70 L14 70 Q6 52 22 40 L18 24 L30 26Z" fill="'+col+'"/>'+
+             '<path d="M50 14 L58 30 L42 30Z" fill="'+light+'"/>'+
+             '<ellipse cx="50" cy="78" rx="34" ry="7" fill="'+dark+'" opacity=".45"/>',
+        eyeY:46, mouthY:64, browY:36, wide:true
+      };
   }
-  var face;
+}
+
+function faceFor(mood,eyeY,mouthY,browY,wide){
+  var ex=wide?16:12, f="";
   if(mood==="down"){
-    face='<path d="M32 40 l12 12 M44 40 l-12 12 M56 40 l12 12 M68 40 l-12 12" stroke="'+PALETTE_EYE+'" stroke-width="4" stroke-linecap="round" fill="none"/>'+
-         '<path d="M42 66 q8 -7 16 0" stroke="'+PALETTE_EYE+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    f='<path d="M'+(50-ex-6)+' '+(eyeY-6)+' l12 12 M'+(50-ex+6)+' '+(eyeY-6)+' l-12 12 M'+(50+ex-6)+' '+(eyeY-6)+' l12 12 M'+(50+ex+6)+' '+(eyeY-6)+' l-12 12" stroke="'+PALETTE_EYE+'" stroke-width="4" stroke-linecap="round" fill="none"/>'+
+      '<path d="M'+(50-9)+' '+(mouthY-5)+' q9 -8 18 0" stroke="'+PALETTE_EYE+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
   }else if(mood==="asleep"){
-    face='<path d="M30 44 q8 7 16 0 M54 44 q8 7 16 0" stroke="'+PALETTE_EYE+'" stroke-width="4" fill="none" stroke-linecap="round"/>'+
-         '<path d="M42 62 q8 5 16 0" stroke="'+PALETTE_EYE+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    f='<path d="M'+(50-ex-8)+' '+eyeY+' q8 7 16 0 M'+(50+ex-8)+' '+eyeY+' q8 7 16 0" stroke="'+PALETTE_EYE+'" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+      '<path d="M'+(50-8)+' '+(mouthY-3)+' q8 5 16 0" stroke="'+PALETTE_EYE+'" stroke-width="3.5" fill="none" stroke-linecap="round"/>'+
+      '<text x="'+(50+ex+14)+'" y="'+(browY-14)+'" font-size="13" font-weight="700" fill="'+PALETTE_EYE+'" opacity=".55">z</text>';
   }else if(mood==="rage"){
-    face='<path d="M26 30 l18 9 M74 30 l-18 9" stroke="'+PALETTE_EYE+'" stroke-width="5" stroke-linecap="round"/>'+
-         '<circle cx="38" cy="46" r="8" fill="#fff"/><circle cx="62" cy="46" r="8" fill="#fff"/>'+
-         '<circle cx="40" cy="47" r="4" fill="'+PALETTE_EYE+'"/><circle cx="60" cy="47" r="4" fill="'+PALETTE_EYE+'"/>'+
-         '<path d="M34 66 q16 -16 32 0 l-5 -3 l-5 5 l-6 -5 l-5 5 l-6 -5z" fill="'+PALETTE_EYE+'"/>';
+    f='<path d="M'+(50-ex-10)+' '+(browY-4)+' l16 8 M'+(50+ex+10)+' '+(browY-4)+' l-16 8" stroke="'+PALETTE_EYE+'" stroke-width="5" stroke-linecap="round"/>'+
+      '<circle cx="'+(50-ex)+'" cy="'+eyeY+'" r="8" fill="#fff"/><circle cx="'+(50+ex)+'" cy="'+eyeY+'" r="8" fill="#fff"/>'+
+      '<circle cx="'+(50-ex+2)+'" cy="'+(eyeY+1)+'" r="4" fill="'+PALETTE_EYE+'"/><circle cx="'+(50+ex-2)+'" cy="'+(eyeY+1)+'" r="4" fill="'+PALETTE_EYE+'"/>'+
+      '<path d="M'+(50-16)+' '+(mouthY-2)+' q16 -16 32 0 l-5 -3 l-5 5 l-6 -5 l-5 5 l-6 -5z" fill="'+PALETTE_EYE+'"/>';
   }else{
-    face='<circle cx="38" cy="44" r="8" fill="#fff"/><circle cx="62" cy="44" r="8" fill="#fff"/>'+
-         '<circle cx="39" cy="45" r="4" fill="'+PALETTE_EYE+'"/><circle cx="63" cy="45" r="4" fill="'+PALETTE_EYE+'"/>'+
-         '<path d="M40 64 h20" stroke="'+PALETTE_EYE+'" stroke-width="4" stroke-linecap="round"/>';
+    f='<circle cx="'+(50-ex)+'" cy="'+eyeY+'" r="8" fill="#fff"/><circle cx="'+(50+ex)+'" cy="'+eyeY+'" r="8" fill="#fff"/>'+
+      '<circle cx="'+(50-ex+1)+'" cy="'+(eyeY+1)+'" r="4" fill="'+PALETTE_EYE+'"/><circle cx="'+(50+ex-1)+'" cy="'+(eyeY+1)+'" r="4" fill="'+PALETTE_EYE+'"/>'+
+      '<path d="M'+(50-10)+' '+mouthY+' h20" stroke="'+PALETTE_EYE+'" stroke-width="4" stroke-linecap="round"/>';
   }
-  var flip=mood==="down"?' transform="rotate(14 50 50)"':"";
-  return '<svg viewBox="0 0 100 92" role="img" aria-label="Gym monster"'+flip+'>'+
-    '<g fill="'+col+'" stroke="'+PALETTE_EYE+'" stroke-width="4" stroke-linejoin="round">'+body+'</g>'+face+'</svg>';
+  return f;
+}
+
+function monster(shape,col,mood,scale){
+  var p=creatureParts(shape,col);
+  var legs=p.noLegs?"":
+    '<ellipse cx="34" cy="86" rx="9" ry="6" fill="'+shade(col,-55)+'" opacity=".5"/>'+
+    '<ellipse cx="66" cy="86" rx="9" ry="6" fill="'+shade(col,-55)+'" opacity=".5"/>';
+  var face=faceFor(mood,p.eyeY,p.mouthY,p.browY,p.wide);
+  var flip=mood==="down"?' transform="rotate(12 50 54)"':"";
+  return '<svg viewBox="0 0 100 94" role="img" aria-label="Gym monster"'+flip+'>'+
+    '<g stroke="'+PALETTE_EYE+'" stroke-width="3.5" stroke-linejoin="round">'+legs+p.body+'</g>'+face+'</svg>';
 }
 function trainer(){
   return '<svg viewBox="0 0 60 78" role="img" aria-label="You">'+
