@@ -350,110 +350,142 @@ tfoot td{font-family:var(--f-pixel);border-bottom:none;}
 var KEY="thesis-gym-v2";
 
 var PLAN=[
- {id:"w0",name:"Starter Badge",week:"Week 0",label:"Starter",start:"2026-11-27",end:"2026-11-29",acc:"#8E7F6B",accSoft:"#EFE8DD",shape:0,
-  goal:"Set the game up so that starting costs zero effort.",
+ {id:"w0",name:"Starter Badge",week:"Week 0",label:"Starter",start:"2026-11-28",end:"2026-11-29",acc:"#8E7F6B",accSoft:"#EFE8DD",shape:0,
+  goal:"Lock in the official plan: schedule to Birte, second assessor warned, one page of RL-ARD in plain words.",
   quests:[
-   {d:"Fri",t:"Create one folder Thesis/ with subfolders 01_reading, 02_proposal, 03_analysis, 04_thesis."},
-   {d:"Fri",t:"Put the 3 core articles and the Thesis Manual in 01_reading."},
-   {d:"Sat",t:"Create an empty Proposal_v0 with headings only: Introduction, Research Question, Hypotheses, Method, Analysis Plan, References."},
-   {d:"Sat",t:"Find the official proposal deadline and the second-assessor deadline in the Thesis Manual, then correct the dates on every gym below."},
-   {d:"Sun",t:"Fill in the reward menu at the bottom of this page."},
-   {d:"Sun",t:"Email Birte asking for a fixed meeting slot every 2 weeks. Two sentences is enough."}
+   {d:"Sat",t:"Create one folder Thesis/ with subfolders 01_reading, 02_proposal, 03_analysis, 04_thesis. Put the 3 core articles and the Thesis Manual in 01_reading."},
+   {d:"Sat",t:"Open the filled agreements schedule (Format C) and read the dates once. Nothing else."},
+   {d:"Sat",t:"Write 3 bullets per core article from the abstract and figures only: what they asked, what they did, what they found."},
+   {d:"Sun",t:"Write one-sentence definitions of learning rate, prediction error, Q-value, drift rate, and threshold. Title the page “RL-ARD in plain words”."},
+   {d:"Sun",t:"Email Birte the agreements schedule and ask to confirm the 2 November start and the meeting dates.",elite:true},
+   {d:"Sun",t:"Email the second assessor: proposal arrives Friday 4 December. Two sentences is enough."},
+   {d:"Sun",t:"Count your colloquia so far and write down which ones are still needed before 8 January."},
+   {d:"Sun",t:"Fill in the reward menu at the bottom of this page.",opt:true}
   ]},
  {id:"w1",name:"Boulder Badge",week:"Week 1",label:"Boulder",start:"2026-11-30",end:"2026-12-06",acc:"#6E7B8C",accSoft:"#E2E7EE",shape:1,
-  goal:"A one-page cheat sheet: RL-ARD explained for a first-year. Enough to explain it, not all of it.",
+  goal:"Proposal submitted to the second assessor on Friday. Ugly and finished beats perfect and late.",
   quests:[
-   {d:"Mon",t:"Read only the abstract and figures of article 1. Write 3 bullets: what they asked, what they did, what they found."},
-   {d:"Mon",t:"Same for article 2: abstract and figures only, 3 bullets."},
-   {d:"Tue",t:"Same for article 3: abstract and figures only, 3 bullets."},
-   {d:"Tue",t:"Write a one-sentence definition of reinforcement learning in your own words."},
-   {d:"Wed",t:"Write one-sentence definitions of learning rate, prediction error, and Q-value."},
-   {d:"Wed",t:"Write one-sentence definitions of evidence accumulation, drift rate, and threshold."},
-   {d:"Thu",t:"Write one sentence on how RL-ARD links learned values to choices and response times."},
-   {d:"Thu",t:"Write one sentence on what repeated exposure to a stimulus pair means in the task."},
-   {d:"Fri",t:"Put it all on one page and title it “RL-ARD in plain words”."},
-   {d:"Sat",t:"Explain the cheat sheet out loud for 2 minutes, to a friend, a pet, or a voice memo.",opt:true}
+   {d:"Mon",t:"Write 5 deliberately bad research questions in 10 minutes, then pick the least bad one."},
+   {d:"Mon",t:"Write H1 and the alternative in one sentence each. Name the models you will compare."},
+   {d:"Mon",t:"Introduction: one paragraph on reinforcement learning, one on what RL-ARD adds."},
+   {d:"Tue",t:"Introduction: one paragraph on learning rates changing over time, one on the gap, RQ, and hypotheses."},
+   {d:"Tue",t:"Method: dataset, participants, task, and number of trials. Copy the facts from the original article."},
+   {d:"Tue",t:"Analysis plan: models in plain words, EMC2 estimation, comparison criterion, what counts as support, plus an ethics paragraph."},
+   {d:"Tue",t:"Send draft to Birte. Subject line: Proposal draft for feedback.",elite:true},
+   {d:"Wed",t:"Meeting with Birte: write her feedback as a list, one comment per line."},
+   {d:"Thu",t:"Do every quick fix. One comment is one quest. Add references in APA 7."},
+   {d:"Thu",t:"Check the proposal against the Thesis Manual checklist and the word count."},
+   {d:"Fri",t:"Submit the proposal to the second assessor and tell Birte it is in.",elite:true}
   ]},
  {id:"w2",name:"Cascade Badge",week:"Week 2",label:"Cascade",start:"2026-12-07",end:"2026-12-13",acc:"#2F7FD4",accSoft:"#DCEAFA",shape:2,
-  goal:"A research question and hypotheses, sent to Birte. Five bad versions come first.",
+  goal:"Analysis environment ready and the data understood. No formal analyses until approval.",
   quests:[
-   {d:"Mon",t:"Write 5 deliberately bad research questions in 10 minutes. Judging them is not allowed."},
-   {d:"Mon",t:"Pick the least bad one and mark it."},
-   {d:"Tue",t:"Rewrite it as: Does [learning rate] in RL-ARD [decrease] with [repeated exposure to the same stimulus pair] in [dataset/task]?"},
-   {d:"Tue",t:"Write H1 in one sentence: what you expect."},
-   {d:"Wed",t:"Write the alternative in one sentence: what it looks like if learning rates stay constant."},
-   {d:"Wed",t:"Write 2 sentences on why this matters, the gap. Use the cheat sheet."},
-   {d:"Thu",t:"Name the model comparison: list the models, for example a constant learning rate model and a decreasing learning rate model."},
-   {d:"Thu",t:"Write one sentence on what result would support H1."},
-   {d:"Fri",t:"Send the RQ, hypotheses, and model list to Birte. Subject line: RQ draft for feedback.",elite:true}
+   {d:"Mon",t:"Install or update R, RStudio, and EMC2."},
+   {d:"Mon",t:"Run one EMC2 example or tutorial model until it finishes."},
+   {d:"Tue",t:"Open the dataset and write down the column names and what each one means."},
+   {d:"Wed",t:"Ask Birte whether descriptive statistics are allowed before approval."},
+   {d:"Wed",t:"Write a script that loads the data and computes accuracy and mean response time per exposure block."},
+   {d:"Thu",t:"Make one plot of accuracy across repeated exposures. Shiny, so use it as a reward."},
+   {d:"Fri",t:"Write 3 points to discuss in Monday's meeting: data, scripts, open questions."},
+   {d:"Sat",t:"Review the Question Box and cross out everything you can now answer.",opt:true}
   ]},
  {id:"w3",name:"Thunder Badge",week:"Week 3",label:"Thunder",start:"2026-12-14",end:"2026-12-20",acc:"#C9921B",accSoft:"#FAEED1",shape:3,
-  goal:"A full proposal draft v1. Ugly is the target, not the risk.",
+  goal:"Midway evaluation done, first model scripts running, thesis outline sent.",
   quests:[
-   {d:"Mon",t:"Introduction paragraph 1: what reinforcement learning is. Reuse the cheat sheet."},
-   {d:"Mon",t:"Introduction paragraph 2: what RL-ARD adds, choices and response times together."},
-   {d:"Tue",t:"Introduction paragraph 3: what is known about learning rates changing over time."},
-   {d:"Tue",t:"Introduction paragraph 4: the gap, then the RQ and hypotheses."},
-   {d:"Wed",t:"Method: describe the dataset, participants, task, number of trials. Copy the facts from the original article."},
-   {d:"Wed",t:"Method: describe the models in plain words, one paragraph per model."},
-   {d:"Thu",t:"Analysis plan: hierarchical Bayesian estimation with EMC2, the comparison criterion, and what counts as support."},
-   {d:"Thu",t:"Write 3 sentences on limitations or risks."},
-   {d:"Fri",t:"Add all references in APA 7. This one is shiny, so spend it as a reward."},
-   {d:"Sat",t:"Send draft v1 to Birte before the holidays.",elite:true}
+   {d:"Mon",t:"Meeting 6 with Birte: data analysis and midway evaluation."},
+   {d:"Mon",t:"Write the EMC2 script for the constant learning rate model and test it on 3 participants."},
+   {d:"Tue",t:"Write the script for the decreasing learning rate model and test it on 3 participants."},
+   {d:"Wed",t:"Create Thesis_v0 with all APA headings and paste in the proposal introduction and method."},
+   {d:"Wed",t:"Write the outline of the thesis introduction: one line per paragraph. Send it to Birte."},
+   {d:"Thu",t:"Meeting 7 with Birte: feedback on the outline and the analyses."},
+   {d:"Fri",t:"Second assessor decision due around now. Copy the feedback into a list and write one ugly sentence of response per comment."},
+   {d:"Fri",t:"If approval is in, start the full fits overnight. If not, keep testing on subsets."}
   ]},
- {id:"w4",name:"Rainbow Badge",week:"Week 4",label:"Rainbow",start:"2026-12-21",end:"2026-12-27",acc:"#C4458C",accSoft:"#FAE0EF",shape:4,holiday:true,
-  goal:"Analysis environment ready. Holiday mode: three ticks is a full week.",
+ {id:"w4",name:"Rainbow Badge",week:"Week 4",label:"Rainbow",start:"2026-12-21",end:"2026-12-27",acc:"#C4458C",accSoft:"#FAE0EF",shape:4,
+  goal:"Thesis introduction drafted before the Christmas break. Thursday to Sunday is rest.",
   quests:[
-   {d:"",t:"Install or update R, RStudio, and EMC2."},
-   {d:"",t:"Run one EMC2 example or tutorial model until it finishes."},
-   {d:"",t:"Open the dataset and write down the column names and what each one means."},
-   {d:"",t:"Review the Question Box and cross out everything you can now answer."}
+   {d:"Mon",t:"Check the full fits: did they converge? Note any failures in the Question Box."},
+   {d:"Mon",t:"Turn the introduction outline into paragraphs 1 and 2."},
+   {d:"Tue",t:"Write introduction paragraphs 3 and 4, then send the introduction to Birte.",elite:true},
+   {d:"Wed",t:"Meeting 8 with Birte: feedback on the introduction and progress of the analyses."},
+   {d:"Wed",t:"Write down the 3 things to do first on Monday 28 December, then close the laptop."}
   ]},
- {id:"w5",name:"Soul Badge",week:"Week 5",label:"Soul",start:"2026-12-28",end:"2027-01-03",acc:"#8B51C4",accSoft:"#EDE0F8",shape:5,holiday:true,
-  goal:"Feedback processed and proposal v2 ready. Holiday mode: three ticks is a full week.",
+ {id:"w5",name:"Soul Badge",week:"Week 5",label:"Soul",start:"2026-12-28",end:"2027-01-03",acc:"#8B51C4",accSoft:"#EDE0F8",shape:5,
+  goal:"Analyses finished and a first results section. Four work days, then New Year off.",
   quests:[
-   {d:"",t:"Copy Birte’s feedback into a list, one comment per line."},
-   {d:"",t:"Sort the comments into quick fix and needs thinking."},
-   {d:"",t:"Do all the quick fixes. One comment is one quest."},
-   {d:"",t:"For each needs-thinking comment, write one ugly sentence of response."},
-   {d:"",t:"Save it as Proposal_v2."}
+   {d:"Mon",t:"Run model comparison between the constant and decreasing learning rate models."},
+   {d:"Mon",t:"Extract the parameter estimates and make one table."},
+   {d:"Tue",t:"Make the main figure: learning rate across repeated exposures."},
+   {d:"Tue",t:"Revise the introduction using Birte's comments. Quick fixes only."},
+   {d:"Wed",t:"Method: participants, task and procedure, models, estimation and model comparison."},
+   {d:"Thu",t:"Results: descriptives paragraph, model comparison paragraph, parameter estimates paragraph."}
   ]},
  {id:"w6",name:"Marsh Badge",week:"Week 6",label:"Marsh",start:"2027-01-04",end:"2027-01-10",acc:"#3F8296",accSoft:"#DCEDF2",shape:6,
-  goal:"Proposal submitted for second-assessor approval.",
+  goal:"Full thesis draft with a discussion, sent to Birte on Monday 11 January.",
   quests:[
-   {d:"Mon",t:"Check the proposal against the Thesis Manual checklist and tick each required section."},
-   {d:"Mon",t:"Check the word count and the formatting rules."},
-   {d:"Tue",t:"Read the proposal once, out loud, and fix only the sentences that sound wrong."},
-   {d:"Tue",t:"Send v2 to Birte for a final OK.",elite:true},
-   {d:"Thu",t:"Submit the proposal."},
-   {d:"Fri",t:"Descriptive statistics only: accuracy and mean response time per exposure block. Check with Birte that this is allowed before approval."},
-   {d:"Sat",t:"Make one plot of accuracy across repeated exposures. Shiny, so use it as a reward."}
+   {d:"Mon",t:"Send the method and results sections to Birte.",elite:true},
+   {d:"Tue",t:"Meeting 9 with Birte: feedback on method and results, ideas for the discussion."},
+   {d:"Wed",t:"Revise method and results. One comment is one quest."},
+   {d:"Wed",t:"Discussion paragraph 1: the main finding in plain words, linked to H1."},
+   {d:"Thu",t:"Discussion paragraphs 2 and 3: how it fits the literature."},
+   {d:"Thu",t:"Discussion: limitations, future research, and a short conclusion."},
+   {d:"Fri",t:"Write the abstract last. 250 words maximum."},
+   {d:"Fri",t:"Last day for colloquia: all 5 must be done 2 weeks before submission."},
+   {d:"Sat",t:"Store data and scripts according to the data storage protocol.",opt:true}
   ]},
  {id:"w7",name:"Volcano Badge",week:"Week 7",label:"Volcano",start:"2027-01-11",end:"2027-01-17",acc:"#C13C2F",accSoft:"#FADFDC",shape:7,
-  goal:"Thesis method section written and the first model test run.",
+  goal:"Feedback on the entire thesis and the presentation date fixed.",
   quests:[
-   {d:"Mon",t:"Turn the proposal method into the thesis method: Participants."},
-   {d:"Mon",t:"Task and procedure."},
-   {d:"Tue",t:"Models: one paragraph per model, plain words first, then the equation."},
-   {d:"Tue",t:"Estimation and model comparison."},
-   {d:"Wed",t:"Write the EMC2 script for the constant learning rate model."},
-   {d:"Thu",t:"Test it on a small subset, for example 3 participants, so it runs fast."},
-   {d:"Fri",t:"Write the script for the decreasing learning rate model."},
-   {d:"Sat",t:"If approval is in, start the full fits overnight. If not, keep testing on subsets."}
+   {d:"Mon",t:"Send the full draft and the data storage files to Birte.",elite:true},
+   {d:"Tue",t:"Check every in-text citation has a reference entry, and the other way round."},
+   {d:"Wed",t:"Check tables and figures against APA 7: numbers, titles, notes."},
+   {d:"Thu",t:"Meeting 10 with Birte: feedback on the entire thesis and plan the presentation date."},
+   {d:"Thu",t:"Copy Birte's feedback into a list and sort it into quick fix and needs thinking."},
+   {d:"Fri",t:"Do all the quick fixes."},
+   {d:"Sat",t:"Write one ugly sentence of response per needs-thinking comment.",opt:true}
   ]},
  {id:"w8",name:"Earth Badge",week:"Week 8",label:"Earth",start:"2027-01-18",end:"2027-01-24",acc:"#6B8F26",accSoft:"#E9F2D5",shape:8,
-  goal:"Thesis skeleton complete and a check-in with Birte. Clear this and you are Champion.",
+  goal:"Final thesis submitted on Friday 22 January. Clear this and you are Champion.",
   quests:[
-   {d:"Mon",t:"Create Thesis_v0 with all APA headings: Title page, Abstract, Introduction, Method, Results, Discussion, References."},
-   {d:"Mon",t:"Paste the proposal introduction into the thesis introduction."},
-   {d:"Tue",t:"Paste the method section from week 7."},
-   {d:"Tue",t:"Results: write the descriptive statistics paragraph and add the week 6 plot."},
-   {d:"Wed",t:"Results: write empty subheadings for model fit, model comparison, and parameter estimates."},
-   {d:"Thu",t:"Check that the fits converged, or note what failed in the Question Box."},
-   {d:"Fri",t:"Send the skeleton and a short progress update to Birte."},
+   {d:"Mon",t:"Work through the needs-thinking comments, one per quest."},
+   {d:"Tue",t:"Read the thesis once, out loud, and fix only the sentences that sound wrong."},
+   {d:"Wed",t:"Final checks: title page, word count, formatting rules in the Thesis Manual."},
+   {d:"Thu",t:"Presentation: one slide each for question, method, result, and meaning."},
+   {d:"Fri",t:"Submit the final thesis.",elite:true},
+   {d:"Sat",t:"Practise the presentation out loud once. Presentation is Thursday 28 January."},
    {d:"Sun",t:"Count your XP and claim the Champion reward."}
   ]}
 ];
+
+/* One-time update to the Finish-by-January plan (official start 2 Nov 2026, final thesis 22 Jan 2027).
+   Keeps XP, streak, rewards, questions, parking, claimed badges, ticked quests whose text is unchanged,
+   and every quest you added yourself. Old quests you already ticked stay ticked, so no XP is lost. Dates you changed by hand are kept. */
+var PLAN_VERSION=2;
+var OLD_DATES={w0:["2026-11-27","2026-11-29"],w1:["2026-11-30","2026-12-06"],w2:["2026-12-07","2026-12-13"],w3:["2026-12-14","2026-12-20"],w4:["2026-12-21","2026-12-27"],w5:["2026-12-28","2027-01-03"],w6:["2027-01-04","2027-01-10"],w7:["2027-01-11","2027-01-17"],w8:["2027-01-18","2027-01-24"]};
+function migrate(s){
+  if((s.planVersion||1)>=PLAN_VERSION)return false;
+  var doneText={};
+  s.weeks.forEach(function(w){w.quests.forEach(function(q){if(q.done)doneText[q.t]=q;});});
+  s.weeks.forEach(function(w){
+    var p=null;for(var i=0;i<PLAN.length;i++)if(PLAN[i].id===w.id)p=PLAN[i];
+    if(!p)return;
+    var od=OLD_DATES[w.id];
+    if(od&&w.start===od[0])w.start=p.start;
+    if(od&&w.end===od[1])w.end=p.end;
+    var used={};
+    var fresh=p.quests.map(function(q,i){
+      var old=doneText[q.t];
+      if(old)used[q.t]=1;
+      return {id:w.id+"q"+i,d:q.d||"",t:q.t,elite:!!q.elite,opt:!!q.opt,done:!!old,xp:old?old.xp:0};
+    });
+    /* your own quests, plus old quests you already ticked (kept so no XP is lost) */
+    var mine=w.quests.filter(function(q){return !/^w\dq\d+$/.test(q.id)||(q.done&&!used[q.t]);})
+      .map(function(q){if(/^w\dq\d+$/.test(q.id)){q.id=uid();q.opt=true;}return q;});
+    w.quests=fresh.concat(mine);
+  });
+  s.planVersion=PLAN_VERSION;
+  return true;
+}
 
 var RANKS=[[0,"Novice Trainer"],[150,"Rookie Trainer"],[400,"Gym Challenger"],[750,"Ace Trainer"],[1150,"Gym Leader"],[1600,"Elite Four"],[2020,"Champion"]];
 var DAY=86400000;
@@ -477,7 +509,7 @@ function today(){var d=new Date();d.setHours(0,0,0,0);return d;}
 function prettyDate(s){var d=parse(s);return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});}
 
 function seed(){
-  var s={xp:0,streak:0,lastDay:null,badDay:false,rewards:{},questions:[],parking:[],weeks:[]};
+  var s={planVersion:PLAN_VERSION,xp:0,streak:0,lastDay:null,badDay:false,rewards:{},questions:[],parking:[],weeks:[]};
   PLAN.forEach(function(w){
     s.weeks.push({
       id:w.id,start:w.start,end:w.end,claimed:false,badgeXP:0,
@@ -490,7 +522,7 @@ function seed(){
 }
 var S;
 function load(){
-  try{var raw=localStorage.getItem(KEY);if(raw){S=JSON.parse(raw);if(S&&S.weeks&&S.weeks.length===PLAN.length)return;}}catch(e){}
+  try{var raw=localStorage.getItem(KEY);if(raw){S=JSON.parse(raw);if(S&&S.weeks&&S.weeks.length===PLAN.length){if(migrate(S))save();return;}}}catch(e){}
   S=seed();
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
