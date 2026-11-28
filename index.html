@@ -696,7 +696,7 @@ function render(){
     var m=meta(aw.id),q=nextQuest(aw),mood=moodOf(aw),d=danger(aw);
     var f=formOf(aw),pos=94-d*60,minL=window.innerWidth<700?100:130;
     var dl=daysLeft(aw),st=status(aw);
-    var when=st==="upcoming"?("starts "+prettyDate(aw.start)):st==="overdue"?(Math.abs(dl)+" days over"):dl===0?"last day":(dl+" days left");
+    var when=st==="upcoming"?("starts "+prettyDate(aw.start)):st==="overdue"?(Math.abs(dl)+(Math.abs(dl)===1?" day over":" days over")):dl===0?"last day":(dl+(dl===1?" day left":" days left"));
     paint(hero,m);
     var hp=Math.max(0,1-progress(aw)),hpc=hp>.5?"g":hp>.2?"y":"r";
     var cls=mood==="rage"?"rage":mood==="asleep"?"asleep":"breathe";
@@ -744,7 +744,7 @@ function render(){
     var m=meta(w.id),st=status(w),cl=cleared(w),d=danger(w),dl=daysLeft(w);
     var open=(aw&&aw.id===w.id);
     var whenCls=cl?"done":st==="overdue"?"late":st==="live"?"now":"";
-    var whenTxt=cl?"Cleared":st==="upcoming"?(prettyDate(w.start)+" – "+prettyDate(w.end)):st==="overdue"?(Math.abs(dl)+" days over"):dl===0?"Last day":(dl+" days left");
+    var whenTxt=cl?"Cleared":st==="upcoming"?(prettyDate(w.start)+" – "+prettyDate(w.end)):st==="overdue"?(Math.abs(dl)+(Math.abs(dl)===1?" day over":" days over")):dl===0?"Last day":(dl+(dl===1?" day left":" days left"));
     var fm=formOf(w),mk=fm.key;
     return '<details class="gym'+(cl?" cleared":"")+(st==="upcoming"&&!open?" locked":"")+'" style="'+accVars(m)+'" '+(open?"open":"")+' data-w="'+w.id+'">'+
      '<summary><div class="ghead"><div class="gtitle">'+badgeIcon(m.shape,m.acc,cl)+
